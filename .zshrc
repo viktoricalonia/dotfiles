@@ -138,6 +138,7 @@ export PATH=$PATH:$ANDROID_HOME/platform-tools
 export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin
 
 export PATH="$HOME/.local/share/nvim/mason/bin:$PATH"
+export PATH="$HOME/.nvm/versions/node/v24.13.0/bin:$PATH"
 
 export ENABLE_TOOL_SEARCH=true
 
