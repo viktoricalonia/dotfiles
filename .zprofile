@@ -61,6 +61,8 @@ export VIMRUNTIME="/opt/homebrew/Cellar/neovim/0.12.0/share/nvim/runtime"
 
 export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home"
 
+export WORKSPACE="$HOME/Documents/projects"
+
 #Sourcekit-lsp
 # Commented out - breaks Swift Package Manager and Skip tools
 # export SDKROOT="$(xcrun --sdk iphoneos --show-sdk-path)"
