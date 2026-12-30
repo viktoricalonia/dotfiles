@@ -7,9 +7,45 @@ chadConfig.defaults()
 -- https://github.com/neovim/nvim-lspconfig/blob/master/doc/configs.md#jsonls
 --
 --
-local servers = { "html", "cssls", "vtsls", "ts_ls", "sourcekit", "kotlin_lsp", "eslint", "jsonls" }
+local servers = {
+  "html",
+  "cssls",
+  "vtsls",
+  "ts_ls",
+  "sourcekit",
+  "kotlin_lsp",
+  "eslint",
+  "jsonls",
+  -- "phpactor",
+  -- "laravel_ls",
+  "kmp-lsp"
+}
 vim.lsp.enable(servers)
 
+vim.lsp.config('kmp-lsp', {
+  cmd = { 'kmp-lsp' },
+  filetypes = { "kotlin", "java", "swift" },
+  root_markers = { "build.gradle.kts", "pom.xml", "Package.swift", ".git" },
+  settings = {},
+})
+
+vim.lsp.config('phpactor', {
+  on_attach = function(client, _)
+    client.server_capabilities.signatureHelpProvider = false
+    client.server_capabilities.documentFormattingProvider = false
+    client.server_capabilities.documentRangeFormattingProvider = false
+  end
+})
+
+vim.lsp.config('laravel_ls', {
+  cmd = { 'intelephense' },
+  filetypes = { 'blade' },
+  on_attach = function(client, _)
+    client.server_capabilities.signatureHelpProvider = false
+    client.server_capabilities.documentFormattingProvider = false
+    client.server_capabilities.documentRangeFormattingProvider = false
+  end
+})
 
 vim.lsp.config('kotlin_lsp', {
   cmd = { 'intellij-server', '--stdio' },
@@ -26,7 +62,6 @@ vim.lsp.config('kotlin_lsp', {
     client.server_capabilities.documentRangeFormattingProvider = false
   end,
 })
-vim.lsp.enable('kotlin_lsp')
 
 vim.lsp.config('sourcekit', {
   init_options = {
@@ -38,7 +73,6 @@ vim.lsp.config('sourcekit', {
     client.server_capabilities.documentRangeFormattingProvider = false
   end,
 })
-vim.lsp.enable('sourcekit')
 
 vim.lsp.config('vtsls', {
   settings = {
