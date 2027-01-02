@@ -105,7 +105,7 @@ source $ZSH/oh-my-zsh.sh
 
 # BINDINGS
 
-bindkey -s ^v "cd $HOME/.config/nvim; vim .\n"
+bindkey -s ^v "cd $HOME/.config/nvim; findf\n"
 bindkey -s ^w "tmux-sessionizer\n"
 bindkey -s ^f "findf\n"
 export PATH="/opt/homebrew/opt/ruby/bin:$PATH"
