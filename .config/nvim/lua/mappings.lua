@@ -77,11 +77,11 @@ map("x", "p", 'p:let @+=@0<CR>:let @"=@0<CR>', { desc = "Dont copy replaced text
 
 -- tabufline
 map("n", "<tab>", function()
-  require("nvchad.tabufline").tabuflineNext()
+  require("nvchad.tabufline").next()
 end, { desc = "Goto next buffer" })
 
 map("n", "<S-tab>", function()
-  require("nvchad.tabufline").tabuflinePrev()
+  require("nvchad.tabufline").prev()
 end, { desc = "Goto prev buffer" })
 
 -- close buffer + hide terminal buffer
@@ -114,7 +114,7 @@ map("n", "<leader>ls", vim.lsp.buf.signature_help, { desc = "LSP signature help"
 map("n", "<leader>D", vim.lsp.buf.type_definition, { desc = "LSP definition type" })
 
 map("n", "<leader>ra", function()
-  require("nvchad.renamer").open()
+  require "nvchad.lsp.renamer"()
 end, { desc = "LSP rename" })
 
 map({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, { desc = "LSP code action" })
@@ -165,27 +165,27 @@ map("n", "<leader>th", "<cmd> Telescope themes <CR>", { desc = "Nvchad themes" }
 
 map("n", "<leader>ma", "<cmd> Telescope marks <CR>", { desc = "telescope bookmarks" })
 
--- nvterm
+-- terminal (nvchad.term)
 -- toggle in normal and terminal mode
 map({ "n", "t" }, "<A-i>", function()
-  require("nvterm.terminal").toggle "float"
+  require("nvchad.term").toggle { pos = "float", id = "floatTerm" }
 end, { desc = "Toggle floating term" })
 
 map({ "n", "t" }, "<A-h>", function()
-  require("nvterm.terminal").toggle "horizontal"
+  require("nvchad.term").toggle { pos = "sp", id = "htoggleTerm" }
 end, { desc = "Toggle horizontal term" })
 
 map({ "n", "t" }, "<A-v>", function()
-  require("nvterm.terminal").toggle "vertical"
+  require("nvchad.term").toggle { pos = "vsp", id = "vtoggleTerm" }
 end, { desc = "Toggle vertical term" })
 
 -- new
 map("n", "<leader>h", function()
-  require("nvterm.terminal").new "horizontal"
+  require("nvchad.term").new { pos = "sp" }
 end, { desc = "New horizontal term" })
 
 map("n", "<leader>v", function()
-  require("nvterm.terminal").new "vertical"
+  require("nvchad.term").new { pos = "vsp" }
 end, { desc = "New vertical term" })
 
 -- whichkey

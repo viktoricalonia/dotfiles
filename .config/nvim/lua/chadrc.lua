@@ -14,6 +14,9 @@ M.base46 = {
 	-- },
 }
 
+-- extra packages for :MasonInstallAll (servers enabled in configs/lspconfig.lua are added automatically)
+M.mason = { pkgs = { "copilot-language-server" } }
+
 -- M.nvdash = { load_on_startup = true }
 -- M.ui = {
 --       tabufline = {
